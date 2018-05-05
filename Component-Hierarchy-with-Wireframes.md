@@ -1,1 +1,12 @@
-Wireframes will be added here.
+[[/wireframes/path/to/1_log_in.png|Log in]]
+[[/wireframes/path/to/2_sign_up.PNG|Sign Up]]
+[[/wireframes/path/to/3_UserProfile_logged_out.PNG|UserProfile(logged out)]]
+[[/wireframes/path/to/4_CurrentUserProfile.PNG|Current User Profile]]
+[[/wireframes/path/to/5_Feed.PNG|Feed]]
+[[/wireframes/path/to/6_Notification.PNG|Notification]]
+[[/wireframes/path/to/7_Profile_settings_layer.PNG|Profile Settings Layer]]
+[[/wireframes/path/to/8_Edit_Profile_uncomplete.PNG|Edit Profile (uncomplete)]]
+[[/wireframes/path/to/9_Edit_Profile_Photo_layer_uncomplete.PNG|Edit Profile Photo Layer (uncomplete)]]
+[[/wireframes/path/to/10_Change_password_uncomplete.PNG|Change Password (uncomplete)]]
+[[/wireframes/path/to/11_Discover_bonus.PNG|Discover (bonus)]]
+[[/wireframes/path/to/12_HashTag_bonus_uncomplete.PNG|HashTag (bonus & uncomplete)]]
