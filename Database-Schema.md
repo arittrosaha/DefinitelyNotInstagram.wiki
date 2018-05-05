@@ -54,7 +54,7 @@ Note: (1) author_id is not indexed because we will not index comments based on a
 * likable_id references either images or comments - (1), (2)
 * likable_type is either "images" or "comments" - (1)
 
-Note: (1) [Check W5D2] polymorphic association with "images" and "comments" as likable_type and likable_id representating the id of corresponding image or comment. (2) liker_id does not need to be indexed because we will not index likes based on particular user. (3) likable_id needs to be indexed because we will index likes based on a particular image or comment.
+Note: (1) [Check W5D2] polymorphic association with "images" and "comments" as likable_type and likable_id representing the id of corresponding image or comment. (2) liker_id does not need to be indexed because we will not index likes based on a particular user. (3) likable_id needs to be indexed because we will index likes based on a particular image or comment.
 
 ## follows
 | column name |	data type | details |
@@ -80,9 +80,8 @@ Note: (1) [Check W5D2] polymorphic association with "images" and "comments" as l
 
 * hashable_id references either images or comments - (1)
 * hashable_type is either "images" or "comments" - (1)
-* add_index :toys, [:name, :toyable_id, :toyable_type], unique: true - (2)
 
-Note: (1) [Check W5D2] Polymorphic association with "image" and "comment" as hashable_type and hashable_id representating the id of corresponding image or comment. (2) An image or a comment can not have the same tag more than one. (3) tags needs to be indexed because we want to index images based on a particular tag.
+Note: (1) [Check W5D2] Polymorphic association with "image" and "comment" as hashable_type and hashable_id representing the id of corresponding image or comment. (2) An image or a comment cannot have the same tag more than one - add_index :toys, [:name, :toyable_id, :toyable_type], unique: true (3) tags needs to be indexed because we want to index images based on a particular tag.
 
 ## messages(bonus)
 | column name |	data type | details |
