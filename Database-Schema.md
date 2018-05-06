@@ -19,16 +19,16 @@ Note: need to find a way to validate the presence of either email or mobile_numb
 | id | integer | not null, primary key |
 | caption | string | |
 | author_id | integer | not null, indexed, foreign key |
-| postable_id | integer | not null, foreign key |
-| postable_type | string | not null |
+| postable_id | integer | not null, foreign key, array |
+| postable_type | string | not null, array |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
 * author_id references users (the user that made the post)
-* postable_id references either images or videos - (1), (2), (3)
-* postable_type is either "images" or "videos" - (1), (3)
+* postable_id references either images or videos - (1), (2), (3), (4)
+* postable_type is either "images" or "videos" - (1), (3), (4)
 
-Note: (1) [Check W5D2] polymorphic association with "images" and "videos" as postable_type and postable_id representing the id of corresponding image or videos. (2) postable_id does not need to be indexed because we will not index post based on an image or video. (3) combination of postable_id and postable_type needs to be unique because every image's id or video's id needs to be unique.
+Note: (1) [Check W5D2] polymorphic association with "images" and "videos" as postable_type and postable_id representing the id of corresponding image or videos. (2) postable_id does not need to be indexed because we will not index post based on an image or video. (3) combination of postable_id and postable_type needs to be unique because every image's id or video's id needs to be unique. (4) need to find a way to get multiple postable_id and postable_type
 
 ## images
 | column name |	data type | details |
@@ -69,7 +69,7 @@ Note: (1) author_id is not indexed because we will not index comments based on a
 | likable_id | integer | not null, indexed, foreign key |
 | likable_type | string | not null |
 | created_at | datetime | not null |
-| updated_at | datetime | not null |	
+| updated_at | datetime | not null |
 
 * liker_id references users (the user that is issuing a like) - (2)
 * likable_id references either posts or comments - (1), (2)
@@ -88,6 +88,8 @@ Note: (1) [Check W5D2] polymorphic association with "posts" and "comments" as li
 
 * followee_id references users (the user getting followed)
 * follower_id references users (the user who is following)
+
+Note: combination of followee_id and follower_id needs to be unique because a user can only issue one follow for another user at a time and vice versa.
 
 ## hashtags(bonus)
 | column name |	data type | details |

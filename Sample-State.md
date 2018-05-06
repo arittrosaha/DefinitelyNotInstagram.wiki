@@ -8,6 +8,8 @@
         user_id: 11,
         like_ids: [2,6],
 	      comment_id: [1,2],
+        // postable_id: [4,5],
+        // postable_type: "image, video",
         // current_user_likes allows us to know whether to post or delete a user's like!
         current_user_likes: false
       },
@@ -17,6 +19,8 @@
         author_id: 25,
         like_ids: [5],
         comment_id: [1,2,3],
+        // postable_id: [6],
+        // postable_type: "video",
         current_user_likes: true
       },
       3: {
@@ -25,6 +29,8 @@
         user_id: 25,
         like_ids: [],
 	      comment_id: [],
+        // postable_id: [7],
+        // postable_type: "image"
         current_user_likes: true
       }
     },
