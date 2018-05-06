@@ -72,10 +72,10 @@ Note: (1) author_id is not indexed because we will not index comments based on a
 | updated_at | datetime | not null |	
 
 * liker_id references users (the user that is issuing a like) - (2)
-* likable_id references either images or comments - (1), (2)
-* likable_type is either "images" or "comments" - (1)
+* likable_id references either posts or comments - (1), (2)
+* likable_type is either "posts" or "comments" - (1)
 
-Note: (1) [Check W5D2] polymorphic association with "images" and "comments" as likable_type and likable_id representing the id of corresponding image or comment. (2) liker_id does not need to be indexed because we will not index likes based on a particular user. (3) likable_id needs to be indexed because we will index likes based on a particular image or comment.
+Note: (1) [Check W5D2] polymorphic association with "posts" and "comments" as likable_type and likable_id representing the id of corresponding post or comment. (2) liker_id does not need to be indexed because we will not index likes based on a particular user. (3) likable_id needs to be indexed because we will index likes based on a particular post or comment.
 
 ## follows
 | column name |	data type | details |
