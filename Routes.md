@@ -15,14 +15,14 @@
 * POST /api/session – api/sessions#create - log in
 * DELETE /api/session/:id – api/sessions#delete - log out 
 
-### images
-* GET /api/images/ - api/images#index – returns index of images of followed users
-* GET /api/images/:id – api/images#show – show the respective image and its respective likes  and comments using associations
-* POST /api/images/ - api/images#create – post a new image
-* PATCH /api/images/:id – api/images#update – update the image's caption
-* DELETE /api/images/:id – api/images#destroy – delete the image
-* (custom) POST /api/images/:id/likes – api/images#likes_create – creates a like for the image from the current_user
-* (custom) DELETE /api/images/likes/:id – api/images#likes_destroy – removes a like from the image from the current_user
+### posts
+* GET /api/posts/ - api/posts#index – returns index of posts of followed users
+* GET /api/posts/:id – api/posts#show – show the respective posts and its respective likes and comments using associations
+* POST /api/posts/ - api/posts#create – post a new posts
+* PATCH /api/posts/:id – api/posts#update – update the posts's caption
+* DELETE /api/posts/:id – api/posts#destroy – delete the posts
+* (custom) POST /api/posts/:id/likes – api/posts#likes_create – creates a like for the post from the current_user
+* (custom) DELETE /api/posts/likes/:id – api/posts#likes_destroy – removes a like from the post from the current_user
 
 ### comments
 * GET /api/comments/ - api/comments#index – returns index of comments for a particular image
@@ -49,10 +49,10 @@
 * /users/:userId – user profile
 * /users/:userId/followees 
 * /users/:userId/followers
-* /images/new – an image form to post a new image
-* /images/:imageId – show an image
-* /images/:imageId/likes – get all likes associated with the respective image
-* /images/:imageId/edit – an image form to edit the image
+* /posts/new – an post form to post a new image or multiple images or videos or a combination of image and videos
+* /posts/:postId – show an posts
+* /posts/:postId/likes – get all likes associated with the respective post
+* /posts/:postId/edit – an post form to edit the post
 * /notifications – index of notifications
 * /discover - (bonus)
 * /users/:userId/activation - (bonus)
