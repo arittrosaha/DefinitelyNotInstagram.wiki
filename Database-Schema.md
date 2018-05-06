@@ -13,17 +13,38 @@
 
 Note: need to find a way to validate the presence of either email or mobile_number. (2) Check W5D2.
 
-## images
+## posts
 | column name |	data type | details |
 |-|-|-|
 | id | integer | not null, primary key |
 | caption | string | |
-| image_url | string | not null, unique |
 | author_id | integer | not null, indexed, foreign key |
+| postable_id | integer | not null, foreign key |
+| postable_type | string | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-* author_id references users (the user that posted the image)
+* author_id references users (the user that made the post)
+* postable_id references either images or videos - (1), (2), (3)
+* postable_type is either "images" or "videos" - (1), (3)
+
+Note: (1) [Check W5D2] polymorphic association with "images" and "videos" as postable_type and postable_id representing the id of corresponding image or videos. (2) postable_id does not need to be indexed because we will not index post based on an image or video. (3) combination of postable_id and postable_type needs to be unique because every image's id or video's id needs to be unique.
+
+## images
+| column name |	data type | details |
+|-|-|-|
+| id | integer | not null, primary key |
+| image_url | string | not null, unique |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## video(bonus)
+| column name |	data type | details |
+|-|-|-|
+| id | integer | not null, primary key |
+| video_url | string | not null, unique |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
 
 ## comments
 | column name |	data type | details |
@@ -31,12 +52,12 @@ Note: need to find a way to validate the presence of either email or mobile_numb
 | id | integer | not null, primary key |
 | body | string | not null |
 | author_id | integer |	not null, foreign key |
-| image_id | integer | not null, indexed, foreign key |
+| post_id | integer | not null, indexed, foreign key |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
 * author_id references users (the user issuing the comment) - (1)
-* image_id references images (the image for which the comment is issued) - (2)
+* post_id references posts (the post for which the comment is issued) - (2)
 
 Note: (1) author_id is not indexed because we will not index comments based on a particular author. (2) image_id is indexed because we will index comments based on a particular image.
 
@@ -51,10 +72,10 @@ Note: (1) author_id is not indexed because we will not index comments based on a
 | updated_at | datetime | not null |	
 
 * liker_id references users (the user that is issuing a like) - (2)
-* likable_id references either images or comments - (1), (2)
-* likable_type is either "images" or "comments" - (1)
+* likable_id references either posts or comments - (1), (2)
+* likable_type is either "posts" or "comments" - (1)
 
-Note: (1) [Check W5D2] polymorphic association with "images" and "comments" as likable_type and likable_id representing the id of corresponding image or comment. (2) liker_id does not need to be indexed because we will not index likes based on a particular user. (3) likable_id needs to be indexed because we will index likes based on a particular image or comment.
+Note: (1) [Check W5D2] polymorphic association with "posts" and "comments" as likable_type and likable_id representing the id of corresponding post or comment. (2) liker_id does not need to be indexed because we will not index likes based on a particular user. (3) likable_id needs to be indexed because we will index likes based on a particular post or comment.
 
 ## follows
 | column name |	data type | details |
