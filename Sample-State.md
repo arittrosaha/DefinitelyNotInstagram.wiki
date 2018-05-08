@@ -4,33 +4,33 @@
     posts: {
       1: {
         id: 1,
-        image_url: "assets/images/1",
+        caption: "some mind blowing caption"
+        image_ids: [2,3,5],
+        video_ids: [4,6,3],
         user_id: 11,
         like_ids: [2,6],
-	      comment_id: [1,2],
-        // postable_id: [4,5],
-        // postable_type: "image, video",
+	comment_id: [1,2],
         // current_user_likes allows us to know whether to post or delete a user's like!
         current_user_likes: false
       },
       2: {
         id: 2,
-        image_url: " assets/images/2",
+        caption: "some borring caption",
+        image_ids: [1],
+        video_ids: [],
         author_id: 25,
         like_ids: [5],
         comment_id: [1,2,3],
-        // postable_id: [6],
-        // postable_type: "video",
         current_user_likes: true
       },
       3: {
         id: 3,
-        image_url: " assets/images/3",
+        caption: "some emo caption",
+        image_ids: [6],
+        video_ids: [6],
         user_id: 25,
         like_ids: [],
-	      comment_id: [],
-        // postable_id: [7],
-        // postable_type: "image"
+	comment_id: [],
         current_user_likes: true
       }
     },
@@ -38,25 +38,25 @@
       11: {
         id: 11,
         username: "blue_macaw",
-	      full_name: "Blue Macaw",
+	full_name: "Blue Macaw",
         avatar_url: http://maxpixel.freegreatpicture.com/static/photo/1x/Wildlife-.jpg,
-	      posts_ids: [1,2],
+	posts_ids: [1,2],
         follow_ids: [1,2]
       }
       23: {
         id: 23,
         username: "blue_parakeet",
-	      full_name: "Blue Parakeet",
+	full_name: "Blue Parakeet",
         avatar_url: https://cdn.pixabay.com/photo/2013/11/03/14/56/bird-204842_960_720.jpg,
-	      posts_ids: [3],
+	posts_ids: [3],
         follow_ids: [1,2,3]
       },
       25: {
         id: 25,
         username: "blue_toucan",
-	      full_name: "Blue Toucan ",
+	full_name: "Blue Toucan ",
         avatar_url: https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg,
-	      post_ids: [],
+	post_ids: [],
         follow_ids: [3]
       },
     }
@@ -64,16 +64,16 @@
       3: {
         id: 3,
         body: "something something",
-	      user_id: 11,
+	user_id: 11,
         post_id: 1,
-	      like_ids: [1]
+	like_ids: [1]
       },
       5: {
         id: 5,
         body: "that’s a bad photo",
-	      user_id: 25,
+	user_id: 25,
         post_id: 3,
-	      like_ids: []
+	like_ids: []
       }
     }
     follows: {
