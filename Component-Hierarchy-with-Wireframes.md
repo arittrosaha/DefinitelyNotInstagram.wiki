@@ -11,6 +11,16 @@
 
 [[/wireframes/1_log_in.PNG|Log in]]
 [[/wireframes/2_sign_up.PNG|Sign Up]]
+
+## NavBar
+* NavBar Presentational Component
+  * LeftNav
+    * Logo 
+    * Title (not present in feed)
+  * SearchNav
+  * RightNav 
+    * Explore, Notification, Profile (if logged in)
+    * Login, Signup (if logged out)
 [[/wireframes/3_UserProfile_logged_out.PNG|UserProfile(logged out)]]
 [[/wireframes/4_CurrentUserProfile.PNG|Current User Profile]]
 [[/wireframes/5_Feed.PNG|Feed]]
