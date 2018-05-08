@@ -19,32 +19,32 @@ Note: need to find a way to validate the presence of either email or mobile_numb
 | id | integer | not null, primary key |
 | caption | string | |
 | author_id | integer | not null, indexed, foreign key |
-| postable_id | integer | not null, foreign key, array |
-| postable_type | string | not null, array |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
 * author_id references users (the user that made the post)
-* postable_id references either images or videos - (1), (2), (3), (4)
-* postable_type is either "images" or "videos" - (1), (3), (4)
-
-Note: (1) [Check W5D2] polymorphic association with "images" and "videos" as postable_type and postable_id representing the id of corresponding image or videos. (2) postable_id does not need to be indexed because we will not index post based on an image or video. (3) combination of postable_id and postable_type needs to be unique because every image's id or video's id needs to be unique. (4) need to find a way to get multiple postable_id and postable_type
 
 ## images
 | column name |	data type | details |
 |-|-|-|
 | id | integer | not null, primary key |
 | image_url | string | not null, unique |
+| post_id | integer | not null, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
+
+* post_id references posts
 
 ## video(bonus)
 | column name |	data type | details |
 |-|-|-|
 | id | integer | not null, primary key |
 | video_url | string | not null, unique |
+| post_id | integer | not null, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
+
+* post_id references posts
 
 ## comments
 | column name |	data type | details |
