@@ -4,6 +4,11 @@
     * NavHeader
     * MainPage(body)
 
+## Auth Form
+* AuthForm Presentational Component
+* SignUp Container
+* Session Container
+
 [[/wireframes/1_log_in.PNG|Log in]]
 [[/wireframes/2_sign_up.PNG|Sign Up]]
 [[/wireframes/3_UserProfile_logged_out.PNG|UserProfile(logged out)]]
