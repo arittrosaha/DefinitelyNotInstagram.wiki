@@ -9,7 +9,7 @@
 * PATCH /api/users/:id – api/users#update – update the respective user’s profile
 * DELETE /api/users/:id – api/users#destroy – deactivate the respective user (bonus)
 * (custom) POST /api/users/:id/follows – api/users#follows_create – creates a follow from current user to another user.
-* (custom) DELETE /api/users/follows/:id – api/users#follows_destroy – removes the follow from current user to another user.
+* (custom) DELETE /api/follows/:id – api/users#follows_destroy – removes the follow from current user to another user.
 
 ### session
 * POST /api/session – api/sessions#create - log in
@@ -22,14 +22,14 @@
 * PATCH /api/posts/:id – api/posts#update – update the posts's caption
 * DELETE /api/posts/:id – api/posts#destroy – delete the posts
 * (custom) POST /api/posts/:id/likes – api/posts#likes_create – creates a like for the post from the current_user
-* (custom) DELETE /api/posts/likes/:id – api/posts#likes_destroy – removes a like from the post from the current_user
+* (custom) DELETE /api/likes/:id – api/posts#likes_destroy – removes a like from the post from the current_user
 
 ### comments
 * GET /api/comments/ - api/comments#index – returns index of comments for a particular image
 * POST /api/comments/ - api/comments#create – post a new comment
 * DELETE /api/comments/:id – api/comments#destroy – delete the comment
 * (custom) POST /api/comments/:id/likes – api/images#likes_create – creates a like for the comment from the current_user
-* (custom) DELETE /api/comments/likes/:id – api/images#likes_destroy – removes a like from the comment from the current_user
+* (custom) DELETE /api/likes/:id – api/images#likes_destroy – removes a like from the comment from the current_user
 
 ### stories (bonus)
 * GET /api/stories/ - api/stories#index – returns index of stories for followed users
@@ -37,7 +37,7 @@
 * POST /api/stories/ - api/stories#create – post a new story
 * DELETE /api/stories/:id – api/stories#destroy – delete the story
 * (custom) POST /api/stories/:id/likes – api/stories#likes_create – creates a like for the story from the current_user
-* (custom) DELETE /api/stories/likes/:id – api/stories#likes_destroy – removes a like from the story from the current_user
+* (custom) DELETE /api/likes/:id – api/stories#likes_destroy – removes a like from the story from the current_user
 
 
 ## Frontend Routes
