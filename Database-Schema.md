@@ -8,6 +8,9 @@
 | password_digest | string | not null |
 | session_token | string | not null, indexed, unique |
 | mobile_number (bonus) | string | indexed, unique |
+| bio | string | |
+| website | string | |
+| gender | string | |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
