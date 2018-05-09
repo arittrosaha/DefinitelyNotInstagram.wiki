@@ -116,8 +116,7 @@
     loading: true/false
   },
   errors: {
-    login: ["Incorrect username/password combination"],
-    postForm: ["postable_id cannot be blank"],
+    session: ["Incorrect username/password combination"]
   },
   session: { id: 23 }
 }
